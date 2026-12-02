@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>FRICTION LAB – Physics G0411 Core</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Persistent Animated Background Layer for Menus -->
+    <div class="bg-decor" aria-hidden="true">
+      <div class="bg-blob blob-1"></div>
+      <div class="bg-blob blob-2"></div>
+      <div class="bg-grid"></div>
+    </div>
+
+    <!-- ==================== MAIN MENU SCREEN ==================== -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-container">
+        <header class="brand-header">
+          <div class="brand-badge">G0411 CORE EDITION</div>
+          <div class="brand-orb-wrap">
+            <div class="brand-orb">
+              <div class="orb-shine"></div>
+              <div class="orb-face">
+                <span class="orb-eye"></span>
+                <span class="orb-eye"></span>
+              </div>
+            </div>
+            <div class="brand-track">
+              <span class="mini-swatch ice"></span>
+              <span class="mini-swatch wood"></span>
+              <span class="mini-swatch rubber"></span>
+            </div>
+          </div>
+          <h1 class="game-title">FRICTION LAB</h1>
+          <p class="game-subtitle">Physics G0411 Core · Interactive Motion Puzzle</p>
+        </header>
+
+        <div class="menu-stats-pill" id="menu-progress-pill">
+          <span class="stat-item">★ <strong id="menu-total-stars">0</strong> / 30</span>
+          <span class="stat-divider">•</span>
+          <span class="stat-item">Level <strong id="menu-unlocked-level">1</strong> / 10</span>
+        </div>
+
+        <nav class="menu-actions" aria-label="Primary Navigation">
+          <button id="btn-play" class="btn btn-primary btn-xl" type="button">
+            <span class="btn-icon">▶</span>
+            <span>Play Lab</span>
+          </button>
+          <button id="btn-levels" class="btn btn-secondary btn-lg" type="button">
+            <span class="btn-icon">◈</span>
+            <span>Select Level (1–10)</span>
+          </button>
+          <div class="menu-grid-2">
+            <button id="btn-how-to-play" class="btn btn-card" type="button">
+              <span class="btn-icon">?</span>
+              <span>How to Play</span>
+            </button>
+            <button id="btn-concepts" class="btn btn-card" type="button">
+              <span class="btn-icon">μ</span>
+              <span>Physics Concepts</span>
+            </button>
+          </div>
+          <button id="btn-settings" class="btn btn-ghost btn-lg" type="button">
+            <span class="btn-icon">⚙</span>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <footer class="menu-footer">
+          <span>Touch-First 2D Physics Simulation · Simplified Lab Values</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECT SCREEN ==================== -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="panel-shell">
+        <header class="sub-header">
+          <button id="btn-levels-back" class="icon-btn" type="button" aria-label="Back to Menu">←</button>
+          <div class="sub-title-group">
+            <h2>Lab Experiments</h2>
+            <p>10 Progressive Friction Challenges</p>
+          </div>
+          <div class="stars-badge">★ <span id="levels-total-stars">0</span>/30</div>
+        </header>
+        <div id="levels-grid" class="levels-grid" role="list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY SCREEN ==================== -->
+    <section id="screen-howto" class="screen" aria-label="How to Play">
+      <div class="panel-shell">
+        <header class="sub-header">
+          <button id="btn-howto-back" class="icon-btn" type="button" aria-label="Back">←</button>
+          <div class="sub-title-group">
+            <h2>How to Play</h2>
+            <p>Master Friction with Touch Controls</p>
+          </div>
+          <div class="header-spacer"></div>
+        </header>
+        <div class="scroll-body">
+          <div class="info-card accent-blue">
+            <h3>1. Observe the Lab Track</h3>
+            <p>Your physics sphere starts at the Launch Pad. Check slopes, gaps, moving shuttles, steel bumpers, and plasma hazards before starting.</p>
+          </div>
+          <div class="info-card accent-amber">
+            <h3>2. Tap or Drag Surfaces</h3>
+            <p>Pick a material below (<strong>ICE</strong>, <strong>WOOD</strong>, or <strong>RUBBER</strong>) and <strong>tap any glowing platform</strong> to change its friction — or tap the same platform repeatedly to cycle materials! You can even change surfaces <strong>while the ball is rolling</strong>.</p>
+          </div>
+          <div class="info-card accent-green">
+            <h3>3. Launch &amp; Guide to the Portal</h3>
+            <p>Tap <strong>LAUNCH</strong> (or <strong>swipe forward</strong> on the ball) to release it. Reach the glowing Quantum Portal safely to earn up to <strong>3 Stars</strong> based on time &amp; efficiency!</p>
+          </div>
+
+          <h3 class="section-heading">Surface Material Guide</h3>
+          <div class="material-demo-list">
+            <div class="material-demo ice">
+              <div class="mat-head">
+                <span class="mat-pill ice">ICE · μ = 0.04</span>
+                <span class="mat-tag">Low Friction</span>
+              </div>
+              <p>Minimal resistance. The ball slides smoothly, keeps high speed, and takes a long distance to slow down.</p>
+              <div class="friction-meter"><div class="meter-fill" style="width: 10%;"></div></div>
+            </div>
+            <div class="material-demo wood">
+              <div class="mat-head">
+                <span class="mat-pill wood">WOOD · μ = 0.28</span>
+                <span class="mat-tag">Medium Friction</span>
+              </div>
+              <p>Balanced resistance. Ideal for controlled rolling, precise jump speeds, and steady cornering.</p>
+              <div class="friction-meter"><div class="meter-fill" style="width: 44%;"></div></div>
+            </div>
+            <div class="material-demo rubber">
+              <div class="mat-head">
+                <span class="mat-pill rubber">RUBBER · μ = 0.72</span>
+                <span class="mat-tag">High Friction</span>
+              </div>
+              <p>Strong grip &amp; braking force. Stops the ball rapidly, holds gentle slopes, and grips moving shuttles!</p>
+              <div class="friction-meter"><div class="meter-fill" style="width: 90%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PHYSICS CONCEPTS SCREEN ==================== -->
+    <section id="screen-concepts" class="screen" aria-label="Physics Concepts">
+      <div class="panel-shell">
+        <header class="sub-header">
+          <button id="btn-concepts-back" class="icon-btn" type="button" aria-label="Back">←</button>
+          <div class="sub-title-group">
+            <h2>Physics Concepts</h2>
+            <p>FRICTION LAB · G0411 Reference</p>
+          </div>
+          <div class="header-spacer"></div>
+        </header>
+        <div class="scroll-body">
+          <div class="sim-disclaimer">
+            Note: Numerical values (m = 2.0 kg, g = 9.81 m/s², μ) are simplified simulation values designed for clear interactive learning.
+          </div>
+
+          <div class="concept-card">
+            <h3>What is Friction?</h3>
+            <p>Friction is a contact force that <strong>opposes relative motion</strong> (or attempted motion) between two touching surfaces. Rougher or grippier materials interlock more, producing greater resistance.</p>
+            <div class="formula-box">F<sub>f</sub> = μ × N</div>
+            <ul class="concept-list">
+              <li><strong>F<sub>f</sub></strong>: Friction Force (Newtons, N)</li>
+              <li><strong>μ</strong>: Coefficient of Friction (dimensionless)</li>
+              <li><strong>N</strong>: Normal Force perpendicular to the surface (N)</li>
+            </ul>
+          </div>
+
+          <div class="concept-card">
+            <h3>Net Force &amp; Acceleration</h3>
+            <p>Acceleration depends on the <strong>net force</strong> acting along the track. On flat ground, kinetic friction decelerates a sliding ball at:</p>
+            <div class="formula-box">a = −μ × g</div>
+            <p>On an inclined ramp of angle θ, gravity pulls the ball downhill while friction resists it:</p>
+            <div class="formula-box">N = m g cos(θ) &nbsp;|&nbsp; F<sub>net</sub> = m g sin(θ) − F<sub>f</sub></div>
+          </div>
+
+          <div class="concept-card">
+            <h3>Stopping Distance</h3>
+            <p>Higher friction drastically shortens stopping distance. Doubling μ cuts stopping distance in half for the same initial speed:</p>
+            <div class="formula-box">d<sub>stop</sub> = v² / (2 × μ × g)</div>
+          </div>
+
+          <div class="concept-card">
+            <h3>Traction on Moving Platforms</h3>
+            <p>Friction depends on <strong>relative velocity</strong> between the ball and the platform. High-friction Rubber grips a moving shuttle and carries the ball along; low-friction Ice lets the shuttle slip right underneath!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS SCREEN ==================== -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <div class="panel-shell">
+        <header class="sub-header">
+          <button id="btn-settings-back" class="icon-btn" type="button" aria-label="Back">←</button>
+          <div class="sub-title-group">
+            <h2>Lab Settings</h2>
+            <p>Audio &amp; Display Preferences</p>
+          </div>
+          <div class="header-spacer"></div>
+        </header>
+        <div class="scroll-body">
+          <div class="settings-list">
+            <label class="setting-row" for="toggle-sfx">
+              <div class="setting-info">
+                <strong>Sound Effects</strong>
+                <span>Rolling, sliding, collisions &amp; chimes</span>
+              </div>
+              <input id="toggle-sfx" class="switch" type="checkbox" checked />
+            </label>
+
+            <label class="setting-row" for="toggle-bgm">
+              <div class="setting-info">
+                <strong>Lab Ambient Music</strong>
+                <span>Gentle background synthesizer loop</span>
+              </div>
+              <input id="toggle-bgm" class="switch" type="checkbox" checked />
+            </label>
+
+            <label class="setting-row" for="toggle-telemetry">
+              <div class="setting-info">
+                <strong>Live Physics Telemetry</strong>
+                <span>Show μ, Friction Force (N) &amp; Speed (m/s)</span>
+              </div>
+              <input id="toggle-telemetry" class="switch" type="checkbox" checked />
+            </label>
+
+            <label class="setting-row" for="toggle-hints">
+              <div class="setting-info">
+                <strong>Level Lab Hints</strong>
+                <span>Show helpful physics tips during gameplay</span>
+              </div>
+              <input id="toggle-hints" class="switch" type="checkbox" checked />
+            </label>
+          </div>
+
+          <div class="danger-zone">
+            <h3>Save Data</h3>
+            <p>Your level unlocks and stars are saved automatically on this device.</p>
+            <button id="btn-reset-progress" class="btn btn-danger" type="button">Reset All Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen" aria-label="Gameplay">
+      <!-- Top HUD -->
+      <header class="game-hud-top">
+        <button id="btn-pause" class="hud-btn" type="button" aria-label="Pause Game">⏸</button>
+        <div class="hud-level-info">
+          <div class="hud-level-row">
+            <span id="hud-level-num" class="hud-lvl-badge">LVL 1/10</span>
+            <span id="hud-level-title" class="hud-lvl-title">First Friction</span>
+          </div>
+          <div class="hud-progress-row">
+            <div class="hud-progress-bar">
+              <div id="hud-progress-fill" class="hud-progress-fill" style="width: 0%;"></div>
+            </div>
+            <span id="hud-timer" class="hud-timer">0.0s</span>
+          </div>
+        </div>
+        <div class="hud-right-btns">
+          <button id="btn-mute-quick" class="hud-btn" type="button" aria-label="Toggle Mute">🔊</button>
+          <button id="btn-restart" class="hud-btn" type="button" aria-label="Restart Level">↻</button>
+        </div>
+      </header>
+
+      <!-- Live Physics Educational Panel -->
+      <div id="telemetry-panel" class="telemetry-panel" aria-label="Physics Telemetry">
+        <div class="telemetry-item">
+          <span class="tel-label">SURFACE</span>
+          <span id="tel-surface" class="tel-value surface-badge none">READY</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="tel-label">COEFF (μ)</span>
+          <span id="tel-mu" class="tel-value">0.00</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="tel-label">FRICTION F<sub>f</sub></span>
+          <span id="tel-force" class="tel-value">0.0 N</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="tel-label">SPEED</span>
+          <span id="tel-speed" class="tel-value">0.0 m/s</span>
+        </div>
+        <div class="telemetry-note" title="Simplified educational simulation values">SIM</div>
+      </div>
+
+      <!-- Canvas Viewport -->
+      <main class="canvas-stage" id="canvas-stage">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Compact Fact / Hint Banner inside Stage -->
+        <div id="fact-banner" class="fact-banner">
+          <span class="fact-tag">PHYSICS TIP</span>
+          <span id="fact-text">Tap a platform to change its surface friction!</span>
+        </div>
+
+        <!-- Status Toast (e.g. Hazard Hit) -->
+        <div id="status-toast" class="status-toast hidden" role="status"></div>
+      </main>
+
+      <!-- Bottom Surface Selection & Launch Controls -->
+      <footer class="controls-dock">
+        <div class="surface-selector" role="group" aria-label="Surface Material Selector">
+          <button class="mat-btn ice active" data-material="ice" type="button">
+            <span class="mat-swatch ice"></span>
+            <span class="mat-info">
+              <strong>ICE</strong>
+              <small>μ = 0.04</small>
+            </span>
+          </button>
+          <button class="mat-btn wood" data-material="wood" type="button">
+            <span class="mat-swatch wood"></span>
+            <span class="mat-info">
+              <strong>WOOD</strong>
+              <small>μ = 0.28</small>
+            </span>
+          </button>
+          <button class="mat-btn rubber" data-material="rubber" type="button">
+            <span class="mat-swatch rubber"></span>
+            <span class="mat-info">
+              <strong>RUBBER</strong>
+              <small>μ = 0.72</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="action-dock">
+          <button id="btn-hint-toggle" class="btn-mini-hint" type="button" aria-label="Show Level Hint">💡</button>
+          <button id="btn-launch" class="btn-launch" type="button">
+            <span id="launch-icon">▶</span>
+            <span id="launch-label">LAUNCH</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== PAUSE MODAL ==================== -->
+    <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+      <div class="modal-card">
+        <h2>Lab Paused</h2>
+        <p id="pause-level-name" class="modal-sub">Level 1 · First Friction</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary btn-lg" type="button">▶ Resume</button>
+          <button id="btn-pause-restart" class="btn btn-secondary btn-lg" type="button">↻ Restart Level</button>
+          <button id="btn-pause-howto" class="btn btn-card btn-lg" type="button">? How to Play</button>
+          <button id="btn-pause-levels" class="btn btn-ghost btn-lg" type="button">◈ Level Select</button>
+          <button id="btn-pause-menu" class="btn btn-ghost btn-lg" type="button">⌂ Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== LEVEL COMPLETE MODAL ==================== -->
+    <div id="modal-complete" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Level Complete">
+      <div class="modal-card complete-card">
+        <div class="complete-badge">PORTAL REACHED!</div>
+        <h2 id="complete-title">Experiment Complete</h2>
+
+        <div class="stars-showcase" id="complete-stars" aria-label="Stars Earned">
+          <span class="star" data-star="1">★</span>
+          <span class="star" data-star="2">★</span>
+          <span class="star" data-star="3">★</span>
+        </div>
+
+        <div class="complete-metrics">
+          <div class="metric-box">
+            <span class="metric-label">RUN TIME</span>
+            <strong id="complete-time">0.00s</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">EDITS</span>
+            <strong id="complete-edits">0</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">RATING</span>
+            <strong id="complete-rating">GREAT!</strong>
+          </div>
+        </div>
+
+        <div class="complete-fact-box">
+          <div class="fact-pill">PHYSICS FACT</div>
+          <p id="complete-fact">Friction always opposes relative motion between contacting surfaces.</p>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary btn-xl" type="button">Next Level ▶</button>
+          <div class="modal-row-2">
+            <button id="btn-complete-replay" class="btn btn-secondary" type="button">↻ Replay</button>
+            <button id="btn-complete-levels" class="btn btn-card" type="button">◈ Levels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/constants.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
